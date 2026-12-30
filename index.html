@@ -55,16 +55,14 @@ powershell -Command "(New-Object Net.WebClient).DownloadFile('https://raw.github
 const delay = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
 async function copy3() {
-    const code1 = `void quickSort(long long a[],int trai,int phai){
-    int i=trai,j=phai;
-    long long chot=a[(trai+phai)/2];
-    while(i<=j){
-        while(a[i]<chot)i++;
-        while(a[j]>chot)j--;
-        if(i<=j){swap(a[i],a[j]);i++;j--;}
+    const code1 = `vector<vector<int>>dp(n+1, vector<int>(k+1, 0));
+for(int i = 1;i<=n; i++){
+    for(int j =0; j<=k; j++){
+        dp[i][j] = dp[i-1][j];
+        if(j>= weight[i]){
+            dp[i][j]= max(dp[i][j], dp[i-1][j-weight[i]] + value[i]);
+        }
     }
-    if(trai<j)quickSort(a,trai,j);
-    if(i<phai)quickSort(a,i,phai);
 }`;
 
     const code2 = `vector<int>dp(n,1);
