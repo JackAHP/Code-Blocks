@@ -67,17 +67,26 @@ async function copy3() {
     if(i<phai)quickSort(a,i,phai);
 }`;
 
-    const code2 = `void bubbleSort(ll a[],int n){
-    for(int i=0;i<n-1;i++){
-        bool doi=false;
-        for(int j=0;j<n-i-1;j++){
-            if(a[j]>a[j+1]){
-                swap(a[j],a[j+1]);doi=true;
-            }
+    const code2 = `vector<int>dp(n,1);
+vector<ll>truy(n,-1);
+ll mx = 0, last = 0;
+for(int i=0;i<n;i++){
+    for(int j = 0;j<i;j++){
+        if(a[j]<a[i] && dp[j] + 1 > dp[i]){
+            dp[i]=dp[j]+1;
+            truy[i]=j;
         }
-        if(!doi)break;
     }
-}`;
+    if(dp[i]>mx){
+        mx = dp[i];
+        last = i;
+    }
+}
+vector<int>print;
+for(int i = last;i!=-1;i=truy[i]){
+    print.push_back(i);
+}
+reverse(print.begin(),print.end());`;
 
     const code3 = `const ll N=31623;
 bool prime[N+1];
